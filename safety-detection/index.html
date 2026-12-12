@@ -1,0 +1,132 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width", initial-scale="1.0">-->
+<!--    <title>스마트 건설환경 안전관리 시스템</title>-->
+<!--    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">-->
+<!--    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"-->
+<!--          rel='stylesheet'>-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap"-->
+<!--          rel="stylesheet">-->
+<!--</head>-->
+
+<!--<body>-->
+<!--    &lt;!&ndash; main page &ndash;&gt;-->
+<!--    <div class="main-page">-->
+<!--        &lt;!&ndash; side line &ndash;&gt;-->
+<!--        <div class="side-line"></div>-->
+<!--        &lt;!&ndash; side bar &ndash;&gt;-->
+<!--        <div class="side-bar">-->
+<!--            <form id="upload-form" method="POST" enctype="multipart/form-data" action="/">-->
+<!--                {{ form.hidden_tag() }}-->
+<!--                {{ form.file(id='file', style='display: none;') }}-->
+<!--                <span class="circle" id="upload-icon"><i class="material-icons" style="font-size: 36px; color: white;">file_upload</i></span>-->
+<!--            </form>-->
+<!--            <span class="circle blue-circle" id="detect-icon"><i class="material-icons" style="font-size: 36px; color: white;">play_arrow</i></span>-->
+
+<!--            <span class="circle" id="button-rgb-img"><i class="material-icons" style="font-size: 36px; color: white;">palette</i></span>-->
+<!--            <span class="circle" id="button-gray-scale"><i class="material-icons" style="font-size: 36px; color: white;">contrast</i></span>-->
+<!--            <span class="circle" id="button-blur"><i class="material-icons" style="font-size: 36px; color: white;">blur_on</i></span>-->
+<!--            <span class="circle" id="button-canny-image"><i class="material-icons" style="font-size: 36px; color: white;">grade</i></span>-->
+<!--            <span class="circle blue-circle"><i class="material-icons" style="font-size: 36px; color: white;">videocam</i></span>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; right panel &ndash;&gt;-->
+<!--        <div class="right-panel">-->
+<!--            &lt;!&ndash; Header &ndash;&gt;-->
+<!--            <div class="header">-->
+<!--                    <div class="empty-container"></div>-->
+<!--                    <h1>스마트 건설환경 안전관리 시스템</h1>-->
+<!--&lt;!&ndash;                    <div class="logo-container"><img src="{{ url_for('static', filename='logo.png') }}" width="90" height="30" alt=""></div>&ndash;&gt;-->
+<!--&lt;!&ndash;                 Tablet Container &ndash;&gt;-->
+<!--                <div class="tablet-container">-->
+<!--                    <img id="tablet-image" src="{{ url_for('static', filename='tablet.png') }}" width="800" height="600" alt="">-->
+<!--                    <img id="image-main" src="{{ url_for('detections') }}" width="740" height="540" alt="">-->
+<!--                    <canvas id="main-canvas" width="740" height="540">-->
+
+<!--                    </canvas>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <script>-->
+<!--            document.getElementById('upload-icon').addEventListener('click', function () {-->
+<!--                document.getElementById('file').click();-->
+<!--            });-->
+
+<!--            document.getElementById('detect-icon').addEventListener('click', function () {-->
+<!--                document.getElementById('upload-form').submit()-->
+<!--            });-->
+<!--        </script>-->
+<!--    </div>-->
+<!--</body>-->
+
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트 건설환경 안전관리 시스템</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- main page -->
+    <div class="main-page">
+        <!-- side line -->
+        <div class="side-line"></div>
+        <!-- side bar -->
+        <div class="side-bar">
+            <form id="upload-form" method="POST" enctype="multipart/form-data" action="/">
+                {{ form.hidden_tag() }}
+                <label for="file"></label>
+                {{ form.file(id='file', style='display: none;', title='파일을 선택하세요') }}
+                <span class="circle" id="upload-icon"><i class="material-icons" style="font-size: 36px; color: white;">file_upload</i></span>
+            </form>
+            <span class="circle blue-circle" id="detect-icon"><i class="material-icons" style="font-size: 36px; color: white;">play_arrow</i></span>
+
+            <span class="circle" id="button-rgb-img"><i class="material-icons" style="font-size: 36px; color: white;">palette</i></span>
+            <span class="circle" id="button-gray-scale"><i class="material-icons" style="font-size: 36px; color: white;">contrast</i></span>
+            <span class="circle" id="button-blur"><i class="material-icons" style="font-size: 36px; color: white;">blur_on</i></span>
+            <span class="circle" id="button-canny-image"><i class="material-icons" style="font-size: 36px; color: white;">grade</i></span>
+            <span class="circle blue-circle"><i class="material-icons" style="font-size: 36px; color: white;">videocam</i></span>
+        </div>
+        <!-- right panel -->
+        <div class="right-panel">
+            <!-- Header -->
+            <div class="header">
+                <div class="empty-container"></div>
+                <h1>스마트 건설환경 안전관리 시스템</h1>
+                <!-- Tablet Container -->
+                <div class="tablet-container">
+                    <img id="tablet-image" src="{{ url_for('static', filename='tablet.png') }}" width="800" height="600" alt="">
+<!--                        <img id="image-main" src="{{ url_for('detections') }}" width="740" height="540" alt="">-->
+                    {% if uploaded %}
+                        <h2>Uploaded Image:</h2>
+                        <img id="image-main" src="{{ url_for('static', filename='files/' ~ filename) }}" width="740" height="540" alt="">
+                        <h2>Detection Result:</h2>
+                        <img id="image-main2" src="{{ url_for('detections', filename=detected_filename) }}" width="740" height="540" alt="">
+                    {% else %}
+                        <img id="image-main3" src="{{ url_for('static', filename='placeholder.png') }}" width="740" height="540" alt="">
+                    {% endif %}
+                    <canvas id="main-canvas" width="740" height="540"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.getElementById('upload-icon').addEventListener('click', function () {
+                document.getElementById('file').click();
+            });
+
+            document.getElementById('detect-icon').addEventListener('click', function () {
+                document.getElementById('upload-form').submit();
+            });
+        </script>
+    </div>
+</body>
+
+</html>
